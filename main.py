@@ -22,7 +22,6 @@ def main() -> None:
     assert len(WORD.split()) == 1
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    os.chmod(out_dir, 0o755)
     entry = out_dir / "entry.txt"
     entry.write_text(WORD, encoding="utf-8")
     os.chmod(entry, 0o644)
